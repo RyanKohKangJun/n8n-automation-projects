@@ -1,0 +1,136 @@
+{
+  "name": "Scrape Tool (Safe)",
+  "nodes": [
+    {
+      "parameters": {
+        "operation": "scrape",
+        "url": "={{ $json.url}}",
+        "requestOptions": {}
+      },
+      "type": "@mendable/n8n-nodes-firecrawl.firecrawl",
+      "typeVersion": 1,
+      "position": [
+        80,
+        -176
+      ],
+      "id": "e1bee453-d15e-40b4-891f-4d3b80546dfa",
+      "name": "/scrape",
+      "retryOnFail": true,
+      "credentials": {
+        "firecrawlApi": {
+          "id": "uB1i3kJ9ac3T5Pzn",
+          "name": "Firecrawl account 2"
+        }
+      },
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "bedd788c-0057-4218-b8bd-ac0ae069f39f",
+              "name": "result",
+              "value": "={{ $json.data.markdown }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        -304
+      ],
+      "id": "12ad2a08-9dcd-4e1b-a585-86b3d91203d2",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a8a2d584-e2fb-440c-802f-c1ff3cfc466b",
+              "name": "error",
+              "value": "=This URL could not be accessed (blocked or unavailable). Try a different URL.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        352,
+        -112
+      ],
+      "id": "fd362f56-5180-4792-96a1-1bfca6ae4edf",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "url"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -96,
+        -176
+      ],
+      "id": "cabbabcd-ae77-4cba-9d30-b61fac05e940",
+      "name": "When Executed by Another Workflow"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "/scrape": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When Executed by Another Workflow": {
+      "main": [
+        [
+          {
+            "node": "/scrape",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "aedb6b30-939b-43ec-85cc-97597d2664aa",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d8e6ef4303839ee7d8cc55b94a926171b69727f475add6d997d47032d4e27ec7"
+  },
+  "id": "doXWPeIe7w8NrhLQ",
+  "tags": []
+}
